@@ -215,7 +215,7 @@ importers:
         specifier: ^0.0.3
         version: 0.0.3
       node:
-        specifier: runtime:26.15.0
+        specifier: runtime:^26.15.0
         version: runtime:26.15.0
       prettier:
         specifier: 3.10.2
