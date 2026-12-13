@@ -192,8 +192,6 @@ overrides:
   '@astrojs/markdown-remark': '-'
   '@astrojs/markdown-satteri': file:./__pkgs__/@astrojs_markdown-satteri
 
-packageExtensionsChecksum: sha256-gyhCCEB/XsWNFizchmxy4+po06vX1bEKTS1zsCDMPlU=
-
 importers:
 
   .:
