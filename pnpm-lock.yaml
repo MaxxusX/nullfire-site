@@ -210,8 +210,8 @@ importers:
         version: 6.0.3
     devDependencies:
       '@prettier/plugin-yuku':
-        specifier: ^0.0.3
-        version: 0.0.3
+        specifier: ^0.0.4
+        version: 0.0.4
       node:
         specifier: runtime:^26.15.0
         version: runtime:26.15.0
@@ -499,8 +499,8 @@ packages:
   '@prettier/parse-srcset@3.1.0':
     resolution: {integrity: sha512-FIRv2rZotO9NP/r66taYqD1zICpPiBbrECqjKV/xqNotqDxF7fLzzUeK+1RSRx9Tenk0DajR/GcRmTJ2qtHaKQ==}
 
-  '@prettier/plugin-yuku@0.0.3':
-    resolution: {integrity: sha512-ViS5pgw2r19SMhniU83o9Eby+3cy7YfOfyEvfihT0OqB/GrlHJVBTK3U5bfasJ+tWxvZs8gnpbUGjni3cL57xQ==}
+  '@prettier/plugin-yuku@0.0.4':
+    resolution: {integrity: sha512-81UncW5sp9Mf4BM4MhWkFX6Sjmwe5W2xcoYCGH5ZCGFgitRJ/eWFpQD70zL/zYgAk6uWbLTSk9gpXHKZg87S9g==}
     engines: {node: '>=14'}
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
@@ -2034,7 +2034,7 @@ snapshots:
 
   '@prettier/parse-srcset@3.1.0': {}
 
-  '@prettier/plugin-yuku@0.0.3':
+  '@prettier/plugin-yuku@0.0.4':
     dependencies:
       yuku: 0.28.0
     transitivePeerDependencies:
