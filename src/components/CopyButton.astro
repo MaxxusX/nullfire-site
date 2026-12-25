@@ -1,0 +1,37 @@
+---
+
+interface Props {
+	text:string,
+    style:string,
+    id:string,
+    stringtocopy?:string,
+}
+
+const { text, style, id, stringtocopy } = Astro.props;
+---
+
+<button style={style} id={id} data-text={stringtocopy} class = "copybutton">{text}</button>
+
+<style is:global>
+.copybutton {
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    color: white;
+    font-weight: 600;
+    border: none;
+    font-size: 1rem;
+    padding: 10px 24px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+</style>
+
+<script>
+    var BTN = document.querySelector<HTMLButtonElement>(".copybutton");
+    if (BTN?.dataset.text) {
+        BTN.addEventListener("click", () => {
+            navigator.clipboard.writeText(BTN.dataset.text ?? "");
+            alert("Copied!")
+        })
+    }
+</script>

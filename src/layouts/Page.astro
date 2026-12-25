@@ -3,6 +3,7 @@ import { getImage } from "astro:assets";
 import Head from "@components/Head.astro";
 import bgImage from "@assets/reception_blur.webp";
 import "@styles/main.css";
+import Footer from "../components/Footer.astro";
 
 interface Props {
 	path: string;
@@ -50,7 +51,7 @@ const optimizedBackgroundImage = await getImage({
 	<body style={`background-image: url('${optimizedBackgroundImage.src}');`}>
 		<main>
 			<slot />
+			<Footer />
 		</main>
 	</body>
 </html>
-
