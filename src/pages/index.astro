@@ -6,8 +6,6 @@ import Section from "@components/Section.astro";
 import SupportedGames from "@components/SupportedGames.astro";
 import DevList from "@components/DevList.astro";
 import DevCard from "@components/DevCard.astro";
-import IFrame from "@components/IFrame.astro";
-import Button from "@components/CopyButton.astro";
 
 import img_catperson from "@assets/cat_person.webp";
 import img_maxxus from "@assets/maxxus.webp";
@@ -17,7 +15,7 @@ import img_kawi from "@assets/kawi.webp";
 import img_firebacon from "@assets/firebacon.webp";
 
 const nullfire_script =
-`loadstring(game:HttpGet("https://raw.githubusercontent.com/TeamNullFire/NullFire/main/loader.lua"))()`;
+	'loadstring(game:HttpGet("https://raw.githubusercontent.com/TeamNullFire/NullFire/main/loader.lua"))()';
 ---
 
 <Page path={Astro.url.pathname} title="About">
@@ -38,7 +36,7 @@ const nullfire_script =
 
 	<Section title="Script" id="script">
 		<h4 id="loadstring">Loadstring</h4>
-		<Button id="copyscript" stringtocopy={nullfire_script} style="float: right; margin-top: -2.4rem;" text="copy"></Button>
+		<button type="button" id="copyScriptBtn" data-text={nullfire_script}>copy</button>
 		<Code code={nullfire_script} lang="luau" theme="aurora-x" translate="no" dir="ltr" />
 
 		<h4 id="supported_games">Supported Games</h4>
@@ -83,7 +81,7 @@ const nullfire_script =
 	</Section>
 
 	<Section title="Join our Discord!" id="discord" style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
-		<IFrame
+		<iframe
 			class="discordEmbed"
 			title="Discord server"
 			src="https://discord.com/widget?id=1289878746463207424&theme=dark"
@@ -98,3 +96,28 @@ const nullfire_script =
 		/>
 	</Section>
 </Page>
+
+<style is:global>
+#copyScriptBtn {
+	background: linear-gradient(135deg, #a855f7, #6366f1);
+	color: white;
+	font-weight: 600;
+	border: none;
+	font-size: 1rem;
+	padding: 10px 24px;
+	border-radius: 10px;
+	transition: all 0.3s ease;
+	cursor: pointer;
+	float: right;
+	margin-top: -2.4rem;
+}
+</style>
+
+<script>
+	const copyScriptBtn = document.getElementById("copyScriptBtn") as HTMLButtonElement;
+	const scriptText = copyScriptBtn.dataset.text!;
+	copyScriptBtn.addEventListener("click", () => {
+		navigator.clipboard.writeText(scriptText);
+		alert("Copied!");
+	}, { passive: true });
+</script>
