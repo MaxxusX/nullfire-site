@@ -19,7 +19,7 @@
 		"typescript": "^6.0.3"
 	},
 	"devDependencies": {
-		"@prettier/plugin-yuku": "^0.0.3",
+		"@prettier/plugin-yuku": "^0.0.4",
 		"prettier": "3.10.3",
 		"prettier-plugin-astro": "1.1.2"
 	},
