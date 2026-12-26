@@ -62,9 +62,11 @@ export default defineConfig({
 		mode: isDevBuild ? "development" : "production",
 		logLevel: "info",
 		json: { stringify: true },
+		dev: {
+			sourcemap: isDevBuild,
+		},
 		css: {
 			transformer: "lightningcss",
-			devSourcemap: isDevBuild,
 			lightningcss: {
 				minify: true,
 				sourceMap: isDevBuild,
