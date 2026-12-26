@@ -7,6 +7,7 @@ import SupportedGames from "@components/SupportedGames.astro";
 import DevList from "@components/DevList.astro";
 import DevCard from "@components/DevCard.astro";
 import IFrame from "@components/IFrame.astro";
+import Button from "@components/CopyButton.astro";
 
 import img_catperson from "@assets/cat_person.webp";
 import img_maxxus from "@assets/maxxus.webp";
@@ -16,13 +17,7 @@ import img_kawi from "@assets/kawi.webp";
 import img_firebacon from "@assets/firebacon.webp";
 
 const nullfire_script =
-`-- both of these loadstrings work equally well; use either!
-
--- maintained by seikoso - recommended to use
-loadstring(game:HttpGet("https://raw.githubusercontent.com/TeamNullFire/NullFire/main/loader.lua"))()
-
--- maintained by kawi
-loadstring(game:HttpGet("https://NullFire.pythonanywhere.com/script"))()`;
+`loadstring(game:HttpGet("https://raw.githubusercontent.com/TeamNullFire/NullFire/main/loader.lua"))()`;
 ---
 
 <Page path={Astro.url.pathname} title="About">
@@ -39,53 +34,55 @@ loadstring(game:HttpGet("https://NullFire.pythonanywhere.com/script"))()`;
 		> and a <span class="imprtnt">wide array of supported games</span>.
 	</p>
 	<br />
-	<p class="lead-subtext">Developed by <span translate="no">seikoso</span> and <span translate="no">kawi</span> as a hobby.</p>
+	<p class="lead-subtext">Developed by <span translate="no">seikoso</span> and <span translate="no">shrimper</span> as a hobby.</p>
 
 	<Section title="Script" id="script">
 		<h4 id="loadstring">Loadstring</h4>
+		<Button id="copyscript" stringtocopy={nullfire_script} style="float: right; margin-top: -2.4rem;" text="copy"></Button>
 		<Code code={nullfire_script} lang="luau" theme="aurora-x" translate="no" dir="ltr" />
-	
+
 		<h4 id="supported_games">Supported Games</h4>
 		<SupportedGames />
 	</Section>
-	
+
 	<Section title="FAQ" id="faq">
 		<p class="no-pad-y">
 			<b aria-hidden="true">Q.</b> What information do you log?<br />
 			<b aria-hidden="true">A.</b> We log <abbr title="Hardware IDs">HWIDs</abbr> and hashed <abbr title="IP Addresses">IPs</abbr
-			> to prevent premium users from sharing their <span translate="no">NullFire+</span>
+			> to prevent premium users from sharing their <span translate="no">NullFire+, for more information about logging visit our <a href="/privacy" rel="privacy-policy noreferrer">Privacy Policy</a></span>
 		</p>
 	</Section>
-	
+
 	<Section title="Developers" id="developers">
 		<DevList>
 			<DevCard image={img_seikoso} name="seikoso" role="owner" rolecolor="#ff0000">
 				main dev<br />
-				does pretty much all the work
+				does pretty much all the work<br />
+				owns NullFire as a whole
 			</DevCard>
-			<DevCard image={img_kawi} name="kawi" role="co-owner" rolecolor="#ff4447">
-				made ui library + the other loadstring<br />
-				also helps with some other stuff
+			<DevCard image={img_shrimper} name="shrimper" role="co-owner" rolecolor="#ff0000">
+				second dev<br />
+				worked on the script for The Foundation<br />
+				helped on v4 rewrite
 			</DevCard>
 			<DevCard pixelated image={img_maxxus} name="maxxus" role="website dev" rolecolor="#0016ff">
 				coolest <span translate="no">NullFire</span> dev<br />
 				not gay
 			</DevCard>
-			<DevCard image={img_shrimper} name="shrimper" role="developer" rolecolor="#4600ff">
-				second dev<br />
-				worked on the script for The Foundation<br />
-				helped on v4 rewrite
+			<DevCard image={img_firebacon} name="firebacon" role="contributer" rolecolor="#7c00ff">
+				esp library
 			</DevCard>
 			<DevCard image={img_catperson} name="cat_person" role="contributer" rolecolor="#7c00ff">
 				contributed scripts for Doors
 			</DevCard>
-			<DevCard image={img_firebacon} name="firebacon" role="contributer" rolecolor="#7c00ff">
-				esp library
+			<DevCard image={img_kawi} name="kawi" role="contributer" rolecolor="#ff4447">
+				previous coowner, not related with the project anymore<br />
+				and contributor to maybe like 1 thing
 			</DevCard>
 		</DevList>
 	</Section>
-	
-	<Section title="Join our Discord(s)!" id="discord">
+
+	<Section title="Join our Discord!" id="discord" style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
 		<IFrame
 			class="discordEmbed"
 			title="Discord server"
@@ -99,21 +96,5 @@ loadstring(game:HttpGet("https://NullFire.pythonanywhere.com/script"))()`;
 			sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
 			allow="cross-origin-isolated 'none'; execution-while-not-rendered 'none'; execution-while-out-of-viewport 'none'"
 		/>
-		<IFrame
-			class="discordEmbed"
-			title="Discord server"
-			src="https://discord.com/widget?id=1183062272193605784&theme=dark"
-			width="350"
-			height="500"
-			allowtransparency="true"
-			loading="lazy"
-			credentialless="true"
-			referrerpolicy="no-referrer"
-			sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
-			allow="cross-origin-isolated 'none'; execution-while-not-rendered 'none'; execution-while-out-of-viewport 'none'"
-		/>
 	</Section>
-
-	<br />
-	<p>Copyright (c) 2024-2026 maxxus and contributors | <a href="/privacy" rel="privacy-policy noreferrer">Privacy Policy</a> | <a href="/tos" rel="terms-of-service noreferrer">Terms of Service</a></p>
 </Page>
